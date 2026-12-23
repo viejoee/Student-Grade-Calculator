@@ -1,0 +1,36 @@
+function calculateGrade() {
+
+    let name = document.getElementById("name").value;
+    let id = document.getElementById("id").value;
+
+    let math = Number(document.getElementById("math").value);
+    let english = Number(document.getElementById("english").value);
+    let computer = Number(document.getElementById("computer").value);
+    let physics = Number(document.getElementById("physics").value);
+    let biology = Number(document.getElementById("biology").value);
+
+    let total = math + english + computer + physics + biology;
+    let average = total / 5;
+
+    let grade;
+
+    if (average >= 90) {
+        grade = "A";
+    } else if (average >= 80) {
+        grade = "B";
+    } else if (average >= 70) {
+        grade = "C";
+    } else if (average >= 60) {
+        grade = "D";
+    } else {
+        grade = "F";
+    }
+
+    document.getElementById("result").innerHTML =
+        "<h3>Student Results</h3>" +
+        "Name: " + name + "<br>" +
+        "Student ID: " + id + "<br>" +
+        "Total Score: " + total + "<br>" +
+        "Average: " + average.toFixed(2) + "<br>" +
+        "Final Grade: " + grade;
+}
